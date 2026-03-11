@@ -8,6 +8,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- OPTION 1: Use Part 1 (code-review) implementation, exclude Part 2 feature -->
+    <!--
+    <Compile Remove="src\feature\CreateNoteCommand.cs" />
+    <Compile Remove="src\feature\CreateNoteCommandHandler.cs" />
+    -->
+
+    <!-- OPTION 2: Use Part 2 feature implementation, exclude Part 1 code-review (ACTIVE) -->
+    <Compile Remove="src\code-review\CreateNoteCommand.cs" />
+    <Compile Remove="src\code-review\CreateNoteCommandHandler.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="MediatR" Version="12.4.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.10" />
     <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
